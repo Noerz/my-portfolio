@@ -7,8 +7,6 @@ export const projects: Project[] = [
     description: "Responsive landing page dengan animasi halus dan performa tinggi.",
     longDescription: "Sebuah landing page modern yang dibangun dengan fokus pada performance dan user experience. Menggunakan Next.js 14 dengan App Router untuk mendapatkan benefit dari React Server Components dan automatic code splitting.",
     techStack: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
-    repoUrl: "https://github.com/example/landing-page",
-    liveUrl: "https://landing.example.com",
     year: 2024,
     featured: true,
     challenges: [
@@ -48,7 +46,6 @@ export const projects: Project[] = [
     description: "Library kecil untuk caching strategis di PWA.",
     longDescription: "Toolkit open-source yang mempermudah implementasi service worker patterns untuk Progressive Web Apps. Menyediakan helper functions untuk common caching strategies.",
     techStack: ["TypeScript", "Vite", "Vitest", "Workbox"],
-    repoUrl: "https://github.com/example/sw-toolkit",
     year: 2023,
     featured: true,
     challenges: [

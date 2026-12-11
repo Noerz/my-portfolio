@@ -89,10 +89,13 @@ export const AnimatedThemeToggler = ({
       type="button"
       ref={buttonRef}
       onClick={toggleTheme}
-      className={cn(className)}
+      className={cn(
+        "text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent dark:text-accent dark:hover:text-ink",
+        className
+      )}
       {...props}
     >
-      {isDark ? <Sun color="white" /> : <Moon />}
+      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
       <span className="sr-only">Toggle theme</span>
     </button>
   )

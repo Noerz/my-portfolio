@@ -142,14 +142,18 @@ export function Particles({
       drawParticle(p);
     });
 
-    requestAnimationFrame(animate);
   }, [staticity, ease, createParticle, drawParticle]);
 
   useEffect(() => {
     if (!canvasRef.current) return;
     context.current = canvasRef.current.getContext("2d");
     resizeCanvas();
-    animate();
+    let frameId = 0;
+    const loop = () => {
+      animate();
+      frameId = requestAnimationFrame(loop);
+    };
+    frameId = requestAnimationFrame(loop);
     const handleResize = () => resizeCanvas();
     const handleMouseMove = (e: MouseEvent) => {
       if (!canvasContainerRef.current) return;
@@ -171,6 +175,7 @@ export function Particles({
     window.addEventListener("resize", handleResize);
     window.addEventListener("mousemove", handleMouseMove);
     return () => {
+      cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
     };

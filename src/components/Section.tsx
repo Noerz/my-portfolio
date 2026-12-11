@@ -9,13 +9,12 @@ interface SectionProps {
 
 export function Section({ id, title, children, className }: SectionProps) {
   return (
-    <section id={id} className={`relative px-4 sm:px-6 py-10 sm:py-12 md:py-20 max-w-5xl mx-auto ${className || ""}`}>
+    <section id={id} className={`relative px-5 sm:px-8 py-16 sm:py-20 md:py-28 max-w-6xl mx-auto ${className || ""}`}>
       {title && (
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-6 sm:mb-8 md:mb-12 opacity-0 animate-fade-in-up">
-          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent bg-[length:200%_200%] animate-gradient-shift">
-            {title}
-          </span>
-        </h2>
+        <div className="mb-10 sm:mb-14 flex items-baseline gap-4 border-b border-[var(--line)] pb-4">
+          <span className="text-xs font-mono tracking-[0.2em] text-[var(--accent)]">/</span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">{title}</h2>
+        </div>
       )}
       {children}
     </section>

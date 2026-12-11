@@ -1,10 +1,8 @@
 "use client";
 
+import { ArrowUpRight, Github, Linkedin, Mail, Twitter } from "lucide-react";
 import { Section } from "@/components/Section";
 import { PortfolioData } from "@/types/portfolio";
-import { AnimateOnScroll } from "@/components/AnimateOnScroll";
-import { MagneticButton } from "@/components/magicui/MagneticButton";
-import { SpotlightCard } from "@/components/magicui/SpotlightCard";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ContactSectionProps {
@@ -14,90 +12,77 @@ interface ContactSectionProps {
 export function ContactSection({ owner }: ContactSectionProps) {
   const { t } = useLanguage();
   
+  const links = [
+    owner.email && {
+      label: t("contact.email"),
+      value: owner.email,
+      href: `mailto:${owner.email}`,
+      icon: Mail,
+      external: false,
+    },
+    owner.github && {
+      label: t("contact.github"),
+      value: new URL(owner.github).hostname + new URL(owner.github).pathname,
+      href: owner.github,
+      icon: Github,
+      external: true,
+    },
+    owner.linkedin && {
+      label: t("contact.linkedin"),
+      value: new URL(owner.linkedin).hostname + new URL(owner.linkedin).pathname,
+      href: owner.linkedin,
+      icon: Linkedin,
+      external: true,
+    },
+    owner.twitter && {
+      label: "X",
+      value: "@mustaqimpratama",
+      href: owner.twitter,
+      icon: Twitter,
+      external: true,
+    },
+  ].filter(Boolean) as Array<{
+    label: string;
+    value: string;
+    href: string;
+    icon: typeof Mail;
+    external: boolean;
+  }>;
+
   return (
     <Section id="contact" title={t("contact.title")}>
-      <div className="flex flex-col gap-6 max-w-2xl mx-auto">
-        <AnimateOnScroll animation="fade-in" duration={600}>
-          <p className="text-base text-center text-zinc-600 dark:text-zinc-400">
-            {t("contact.description")}
-          </p>
-        </AnimateOnScroll>
-        <div className="grid md:grid-cols-3 gap-4 mt-4">
-          {owner.email && (
-            <AnimateOnScroll animation="scale" delay={100} duration={600}>
-              <MagneticButton strength={0.15} className="h-full w-full">
-                <SpotlightCard
-                  className="rounded-xl h-full"
-                  spotlightColor="rgba(59, 130, 246, 0.12)"
-                >
-                  <a
-                    href={`mailto:${owner.email}`}
-                    className="magic-card group p-6 bg-gradient-to-br from-white to-blue-50 dark:from-blue-950/50 dark:to-cyan-950/50 rounded-xl border border-zinc-200/80 dark:border-zinc-700/80 block h-full"
-                  >
-                    <div className="text-3xl mb-3">📧</div>
-                    <div className="font-semibold mb-1 text-zinc-900 dark:text-zinc-100">
-                      {t("contact.email")}
-                    </div>
-                    <div className="text-sm text-blue-600 dark:text-blue-400 group-hover:underline break-all">
-                      {owner.email}
-                    </div>
-                  </a>
-                </SpotlightCard>
-              </MagneticButton>
-            </AnimateOnScroll>
-          )}
+      <div className="relative overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 md:p-10">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--accent)] opacity-[0.08] blur-3xl" />
+        <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1fr)_1.25fr] lg:items-end">
+          <div>
+            <span className="eyebrow">{t("contact.title")}</span>
+            <h3 className="mt-4 max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">
+              {t("contact.description")}
+            </h3>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-[var(--muted)]">
+              {t("contact.profile")} · Backend Developer
+            </p>
+          </div>
 
-          {owner.github && (
-            <AnimateOnScroll animation="scale" delay={200} duration={600}>
-              <MagneticButton strength={0.15} className="h-full w-full">
-                <SpotlightCard
-                  className="rounded-xl h-full"
-                  spotlightColor="rgba(168, 85, 247, 0.12)"
-                >
-                  <a
-                    href={owner.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="magic-card group p-6 bg-gradient-to-br from-white to-purple-50 dark:from-purple-950/50 dark:to-pink-950/50 rounded-xl border border-zinc-200/80 dark:border-zinc-700/80 block h-full"
-                  >
-                    <div className="text-3xl mb-3">🐙</div>
-                    <div className="font-semibold mb-1 text-zinc-900 dark:text-zinc-100">
-                      {t("contact.github")}
-                    </div>
-                    <div className="text-sm text-purple-600 dark:text-purple-400 group-hover:underline">
-                      @{owner.github.split("/").pop()}
-                    </div>
-                  </a>
-                </SpotlightCard>
-              </MagneticButton>
-            </AnimateOnScroll>
-          )}
-
-          {owner.linkedin && (
-            <AnimateOnScroll animation="scale" delay={300} duration={600}>
-              <MagneticButton strength={0.15} className="h-full w-full">
-                <SpotlightCard
-                  className="rounded-xl h-full"
-                  spotlightColor="rgba(34, 197, 94, 0.12)"
-                >
-                  <a
-                    href={owner.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="magic-card group p-6 bg-gradient-to-br from-white to-green-50 dark:from-green-950/50 dark:to-teal-950/50 rounded-xl border border-zinc-200/80 dark:border-zinc-700/80 block h-full"
-                  >
-                    <div className="text-3xl mb-3">👔</div>
-                    <div className="font-semibold mb-1 text-zinc-900 dark:text-zinc-100">
-                      {t("contact.linkedin")}
-                    </div>
-                    <div className="text-sm text-green-600 dark:text-green-400 group-hover:underline">
-                      {t("contact.profile")}
-                    </div>
-                  </a>
-                </SpotlightCard>
-              </MagneticButton>
-            </AnimateOnScroll>
-          )}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {links.map(({ label, value, href, icon: Icon, external }) => (
+              <a
+                key={href}
+                href={href}
+                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="group flex min-w-0 items-center gap-4 border border-[var(--line)] bg-[var(--paper)] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--accent)] text-accent-foreground transition-transform duration-300 group-hover:rotate-6">
+                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)]">{label}</span>
+                  <span className="mt-1 block truncate text-sm font-medium text-[var(--ink)]">{value}</span>
+                </span>
+                <ArrowUpRight className="shrink-0 text-[var(--muted)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" size={17} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </Section>

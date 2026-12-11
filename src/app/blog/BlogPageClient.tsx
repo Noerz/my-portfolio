@@ -68,11 +68,13 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
   return (
     <>
       {/* Filters */}
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <div className="shell py-8 space-y-6">
         {/* Search */}
         <div className="relative">
+          <label htmlFor="blog-search" className="sr-only">Cari artikel</label>
           <input
-            type="text"
+            id="blog-search"
+            type="search"
             placeholder="Cari artikel..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -91,11 +93,13 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
         {/* Tags */}
         <div className="flex flex-wrap gap-2">
           <button
+            type="button"
+            aria-pressed={selectedTag === "all"}
             onClick={() => setSelectedTag("all")}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+            className={`px-4 py-2 border border-[var(--line)] text-sm font-medium transition-colors ${
               selectedTag === "all"
-                ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-md"
-                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                ? "bg-[var(--accent)] text-accent-foreground"
+                : "bg-transparent text-[var(--ink)] hover:border-[var(--accent)]"
             }`}
           >
             Semua ({posts.length})
@@ -105,11 +109,13 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
             return (
               <button
                 key={tag}
+                type="button"
+                aria-pressed={selectedTag === tag}
                 onClick={() => setSelectedTag(tag)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`px-4 py-2 border border-[var(--line)] text-sm font-medium transition-colors ${
                   selectedTag === tag
-                    ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-md"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                    ? "bg-[var(--accent)] text-accent-foreground"
+                    : "bg-transparent text-[var(--ink)] hover:border-[var(--accent)]"
                 }`}
               >
                 {tag} ({count})
@@ -120,7 +126,7 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
       </div>
 
       {/* Posts */}
-      <main className="max-w-6xl mx-auto px-4 pb-12">
+      <main id="main-content" tabIndex={-1} className="shell pb-12">
         {postsByMonth.length > 0 ? (
           postsByMonth.map(([monthYear, monthPosts]) => (
             <section key={monthYear} className="mb-12">
@@ -137,10 +143,10 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
                   >
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="block group bg-gradient-to-br from-white to-slate-50 dark:from-zinc-900 dark:to-zinc-800 rounded-xl p-6 border border-zinc-200 dark:border-zinc-800 hover:border-blue-500 dark:hover:border-blue-500 transition-all hover:shadow-lg"
+                      className="block group border-t border-[var(--line)] py-6 hover:border-[var(--accent)] transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
-                        <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-[var(--accent)] transition-colors">
                           {post.title}
                         </h3>
                         <svg
@@ -158,7 +164,7 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
                       </p>
                       
                       <div className="flex flex-wrap items-center gap-4 text-sm">
-                        <time className="text-zinc-500 dark:text-zinc-500">
+                        <time className="meta" dateTime={post.date}>
                           {new Date(post.date).toLocaleDateString('id-ID', {
                             day: 'numeric',
                             month: 'long',

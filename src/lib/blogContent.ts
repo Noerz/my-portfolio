@@ -46,16 +46,10 @@ const parseFrontmatter = (raw: string): { frontmatter: Frontmatter; content: str
       return;
     }
 
-    // Only assign string values to string fields
-    if (
-      key === "id" ||
-      key === "title" ||
-      key === "date" ||
-      key === "excerpt" ||
-      key === "readTime" ||
-      key === "slug"
-    ) {
-      (frontmatter as any)[key] = value;
+    // Only assign known string fields
+    const stringKeys = ["id", "title", "date", "excerpt", "readTime", "slug"] as const;
+    if ((stringKeys as readonly string[]).includes(key)) {
+      frontmatter[key as (typeof stringKeys)[number]] = value;
     }
   });
 

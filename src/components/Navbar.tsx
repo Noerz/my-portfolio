@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect, useMemo } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Navbar() {
@@ -9,14 +9,14 @@ export function Navbar() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const sections = [
-    { id: "about", label: t("nav.about"), icon: "👤" },
-    { id: "experience", label: t("nav.experience"), icon: "🎯" },
-    { id: "skills", label: t("nav.skills"), icon: "⚡" },
-    { id: "projects", label: t("nav.projects"), icon: "💼" },
-    { id: "blog", label: t("nav.blog"), icon: "📝" },
-    { id: "contact", label: t("nav.contact"), icon: "📧" },
-  ];
+  const sections = useMemo(() => [
+    { id: "about", label: t("nav.about") },
+    { id: "experience", label: t("nav.experience") },
+    { id: "skills", label: t("nav.skills") },
+    { id: "projects", label: t("nav.projects") },
+    { id: "blog", label: t("nav.blog") },
+    { id: "contact", label: t("nav.contact") },
+  ], [t]);
 
   const scrollToSection = useCallback((id: string) => {
     const el = document.getElementById(id);
@@ -69,11 +69,7 @@ export function Navbar() {
   return (
     <>
       <nav className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 opacity-0 animate-fade-in w-[95%] max-w-4xl transition-all duration-500 ${isScrolled ? 'top-3' : 'top-4'}`}>
-        <div className={`flex items-center justify-center gap-1 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3 rounded-full shadow-lg transition-all duration-500 ${
-          isScrolled 
-            ? 'bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl backdrop-saturate-200 border border-zinc-200/60 dark:border-zinc-800/60 shadow-xl shadow-black/5 dark:shadow-black/20' 
-            : 'bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl border border-zinc-200/50 dark:border-zinc-800/50'
-        }`}>
+        <div className={`flex items-center justify-center gap-1 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3 border border-[var(--line)] bg-[var(--surface)] transition-colors ${isScrolled ? 'shadow-sm' : ''}`}>
           {sections.map((section, index) => (
             <button
               key={section.id}
@@ -84,8 +80,8 @@ export function Navbar() {
                 hover:scale-105
                 ${
                   activeSection === section.id
-                    ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-md shadow-blue-500/25"
-                    : "hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300"
+                    ? "bg-[var(--accent)] text-accent-foreground"
+                    : "hover:bg-[var(--line)] text-[var(--ink)]"
                 }
               `}
               style={{ 
@@ -94,15 +90,12 @@ export function Navbar() {
                 opacity: 0
               }}
             >
-              <span className="text-base sm:text-lg group-hover:scale-110 transition-transform duration-300">
-                {section.icon}
-              </span>
-              <span className="text-xs sm:text-sm font-medium tracking-wide hidden md:inline">
+              <span className="text-xs sm:text-sm font-medium tracking-wide">
                 {section.label}
               </span>
               {/* Active indicator dot */}
               {activeSection === section.id && (
-                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white shadow-sm" />
+                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-accent shadow-sm" />
               )}
             </button>
           ))}
@@ -115,10 +108,10 @@ export function Navbar() {
         className={`
           fixed bottom-6 left-4 sm:bottom-8 sm:left-8 z-50
           flex items-center justify-center
-          w-11 h-11 sm:w-12 sm:h-12 rounded-full
-          bg-gradient-to-r from-blue-500 to-purple-600
-          text-white shadow-lg shadow-blue-500/20
-          hover:scale-110 hover:shadow-xl hover:shadow-blue-500/30
+          w-11 h-11 sm:w-12 sm:h-12
+          bg-[var(--accent)]
+          text-accent-foreground
+          hover:brightness-95
           transition-all duration-300 ease-out
           ${showScrollTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"}
         `}

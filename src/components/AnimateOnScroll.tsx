@@ -24,26 +24,27 @@ export function AnimateOnScroll({
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      element.classList.add("aos-animate");
+      return;
+    }
 
+    let timer: number | undefined;
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              element.classList.add("aos-animate");
-            }, delay);
-          } else {
-            // Remove class when element leaves viewport
-            element.classList.remove("aos-animate");
-          }
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          timer = window.setTimeout(() => element.classList.add("aos-animate"), delay);
+          observer.disconnect();
+        }
       },
       { threshold }
     );
 
     observer.observe(element);
-
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (timer) window.clearTimeout(timer);
+    };
   }, [delay, threshold]);
 
   const animationClass = `aos-${animation}`;
