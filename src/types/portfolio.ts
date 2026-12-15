@@ -16,7 +16,7 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  category: 'language' | 'framework' | 'tool' | 'database' | 'other';
+  category: 'backend' | 'database' | 'infrastructure' | 'tool' | 'other';
   level?: 'beginner' | 'intermediate' | 'advanced' | 'expert';
   description?: string;
 }

@@ -18,7 +18,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   
   return (
     <Section id="projects" title={t("projects.title")}>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="divide-y divide-[var(--line)]">
         {displayProjects.map((p, index) => (
           <AnimateOnScroll
             key={p.id}

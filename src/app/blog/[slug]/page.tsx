@@ -26,10 +26,9 @@ export default async function BlogPostPage({
   const contentHtml = markdownToHtml(post.content);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950">
-      {/* Header */}
-      <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-3xl mx-auto px-4 py-4">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+      <header className="border-b border-[var(--line)] sticky top-0 z-10 bg-[var(--paper)]">
+        <div className="shell py-4">
           <Link 
             href="/#blog" 
             className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
@@ -40,7 +39,7 @@ export default async function BlogPostPage({
       </header>
 
       {/* Main Content */}
-      <main className="max-w-3xl mx-auto px-4 py-12 md:py-20">
+      <main id="main-content" tabIndex={-1} className="shell max-w-3xl py-12 md:py-20">
         {/* Meta Info */}
         <div className="mb-8 opacity-0 animate-fade-in-up">
           <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400 mb-4">
@@ -60,7 +59,7 @@ export default async function BlogPostPage({
           </div>
 
           {/* Title */}
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text leading-tight">
+          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-6 leading-tight">
             {post.title}
           </h1>
 
@@ -86,7 +85,7 @@ export default async function BlogPostPage({
               {post.excerpt}
             </p>
             <div
-              className="space-y-6 text-zinc-700 dark:text-zinc-300 leading-relaxed"
+              className="space-y-6 text-zinc-700 dark:text-zinc-300 leading-relaxed overflow-x-auto"
               dangerouslySetInnerHTML={{ __html: contentHtml }}
             />
           </div>

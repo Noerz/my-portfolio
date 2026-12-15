@@ -19,10 +19,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio - Full-Stack Developer",
-  description: "Portfolio website menampilkan proyek-proyek web development, skills, dan pengalaman sebagai Full-Stack Developer",
-  keywords: ["portfolio", "web developer", "full-stack", "react", "next.js", "typescript"],
-  authors: [{ name: "Nama Anda" }],
+  title: "Mustaqim Pratama Rahmadi — Backend Developer",
+  description: "Portfolio Mustaqim Pratama Rahmadi, backend developer dari Indonesia.",
+  keywords: ["Mustaqim Pratama Rahmadi", "backend developer", "Node.js", "Golang", "portfolio"],
+  authors: [{ name: "Mustaqim Pratama Rahmadi" }],
   openGraph: {
     title: "Portfolio - Full-Stack Developer",
     description: "Portfolio website menampilkan proyek-proyek web development, skills, dan pengalaman",
@@ -52,11 +52,7 @@ export default function RootLayout({
                   document.documentElement.classList.remove('dark');
                 }
                 
-                // Scroll to top on page load/refresh
-                if ('scrollRestoration' in history) {
-                  history.scrollRestoration = 'manual';
-                }
-                window.scrollTo(0, 0);
+                if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
               })();
             `,
           }}
@@ -68,7 +64,7 @@ export default function RootLayout({
         <LanguageProvider>
           <CustomCursor />
           {children}
-          <section className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 p-3 pb-1  rounded-full shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 group dark:border-white dark:border">
+          <section className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 p-3 pb-1 border border-[var(--line)] bg-[var(--surface)] transition-colors" aria-label="Theme settings">
             <AnimatedThemeToggler />
           </section>
           {/* Language toggle above theme toggle */}

@@ -23,52 +23,45 @@ export const getPortfolioData = cache(async (): Promise<PortfolioData> => {
     },
     projects: projects,
     skills: [
-      // Languages
-      {
-        name: "JavaScript",
-        category: "language",
-        description: "skills.desc.javascript",
-      },
-      {
-        name: "TypeScript",
-        category: "language",
-        description: "skills.desc.typescript",
-      },
-      {
-        name: "Dart",
-        category: "language",
-        description: "skills.desc.dart",
-      },
-
-      // Frontend & Mobile
-      { name: "Flutter", category: "framework" },
-      { name: "Next.js", category: "framework" },
-
-      // Backend
-      { name: "Node.js", category: "framework" },
-      { name: "Express.js", category: "framework" },
-      { name: "Microservices Architecture", category: "other" },
-
-      // Database
+      { name: "Node.js", category: "backend" },
+      { name: "Express.js", category: "backend" },
+      { name: "NestJS", category: "backend" },
+      { name: "JavaScript", category: "backend" },
+      { name: "TypeScript", category: "backend" },
+      { name: "Golang (Fundamental)", category: "backend" },
+      { name: "Microservices", category: "backend" },
       { name: "MySQL", category: "database" },
       { name: "PostgreSQL", category: "database" },
       { name: "Firebase", category: "database" },
       { name: "MongoDB", category: "database" },
-
-      // Testing & Tools
+      { name: "Docker", category: "infrastructure" },
+      { name: "PM2", category: "infrastructure" },
       { name: "Postman", category: "tool" },
       { name: "Git", category: "tool" },
-      { name: "Docker", category: "tool" },
       { name: "Hoppscotch", category: "tool" },
-
-      // Design
+      { name: "Figma", category: "tool" },
+      { name: "Dart", category: "other" },
+      { name: "Flutter", category: "other" },
+      { name: "Next.js", category: "other" },
       { name: "UI/UX", category: "other" },
-      { name: "Figma", category: "other" },
-
-      // Other Languages
-      { name: "Golang (Fundamental)", category: "language" },
     ],
     experiences: [
+      {
+        id: "exp-5",
+        company: "PT Swadarma Duta Data (penempatan di Bank BNI)",
+        position: "Backend Developer (.NET)",
+        duration: "Juli 2026 - Sekarang",
+        location: "Petamburan, Jakarta Barat",
+        description: "exp.swadarma.desc",
+        achievements: [
+          "exp.swadarma.ach1",
+          "exp.swadarma.ach2",
+          "exp.swadarma.ach3",
+          "exp.swadarma.ach4",
+          "exp.swadarma.ach5",
+        ],
+        technologies: [".NET", "C#", "ASP.NET Core", "Entity Framework Core", "Oracle", "NLog", "Docker"],
+      },
       {
         id: "exp-1",
         company: "MycloudIndo",

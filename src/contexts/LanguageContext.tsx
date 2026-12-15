@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useSyncExternalStore, useEffect, ReactNode } from "react";
 
 type Language = "id" | "en";
 
@@ -25,7 +25,7 @@ const translations = {
     // Hero
     "hero.greeting": "Halo, saya",
     "hero.role": "Full-Stack Developer",
-    "hero.summary": "Membangun aplikasi yang cepat, scalable, dan user-friendly dengan teknologi modern.",
+    "hero.summary": "Saya mengembangkan dan memelihara layanan backend di MycloudIndo. Fokus saya: API yang konsisten, query yang efisien, dan layanan yang mudah dipantau di produksi.",
     "hero.viewProjects": "Lihat Proyek",
     "hero.contact": "Hubungi Saya",
     "hero.downloadCV": "Unduh CV",
@@ -48,11 +48,13 @@ const translations = {
     
     // Skills
     "skills.title": "Keahlian Teknis",
+    "skills.backend": "Backend Development",
+    "skills.database": "Database",
+    "skills.infrastructure": "Infrastructure & DevOps",
+    "skills.tool": "Tools & Workflow",
+    "skills.other": "Other Technologies",
     "skills.language": "Bahasa Pemrograman",
     "skills.framework": "Framework & Library",
-    "skills.tool": "Tools & Platform",
-    "skills.database": "Database",
-    "skills.other": "Lainnya",
     
     // Projects
     "projects.title": "Proyek Unggulan",
@@ -83,6 +85,14 @@ const translations = {
     "experience.achievements": "Kontribusi & Pencapaian:",
     "experience.present": "Sekarang",
     
+    // Experience Details - PT Swadarma Duta Data
+    "exp.swadarma.desc": "Mengembangkan dan memelihara layanan backend perbankan menggunakan .NET untuk aplikasi manajemen agunan (collateral management), sesuai standar keamanan, audit, dan proses perbankan.",
+    "exp.swadarma.ach1": "Merancang REST API dan mengoptimalkan query Oracle melalui refactor query, indexing, dan paging untuk menjaga performa serta stabilitas layanan pada volume data besar.",
+    "exp.swadarma.ach2": "Membangun background/worker service untuk ETL dan migrasi data dari sistem legacy ke database utama, dengan pemrosesan batch, retry, dan log status migrasi per record.",
+    "exp.swadarma.ach3": "Menerapkan centralized logging menggunakan NLog, monitoring, error handling, dan containerization Docker untuk mempercepat deployment serta menjaga reliability sistem produksi.",
+    "exp.swadarma.ach4": "Berkolaborasi dengan tim bisnis, analis, dan QA dalam siklus SDLC, mulai dari analisis kebutuhan, unit test, code review, deployment, hingga perbaikan bug.",
+    "exp.swadarma.ach5": "Mengembangkan solusi backend dengan C#, ASP.NET Core, dan Entity Framework Core untuk mendukung proses bisnis collateral management yang aman dan mudah diaudit.",
+
     // Experience Details - MycloudIndo
     "exp.mycloudindo.desc": "Mengembangkan dan memelihara tiga proyek backend menggunakan Express.js, NestJS, dan Golang, dengan fokus pada konsistensi arsitektur dan performa sistem.",
     "exp.mycloudindo.ach1": "Merancang dan membangun sistem baru yang scalable dan maintainable, serta melakukan refactor terhadap sistem lama untuk meningkatkan efisiensi dan kestabilan.",
@@ -142,7 +152,7 @@ const translations = {
     // Hero
     "hero.greeting": "Hi, I'm",
     "hero.role": "Full-Stack Developer",
-    "hero.summary": "Building fast, scalable, and user-friendly applications with modern technology.",
+    "hero.summary": "I develop and maintain backend services at MycloudIndo. I focus on consistent APIs, efficient queries, and services that are easy to monitor in production.",
     "hero.viewProjects": "View Projects",
     "hero.contact": "Contact Me",
     "hero.downloadCV": "Download CV",
@@ -165,11 +175,13 @@ const translations = {
     
     // Skills
     "skills.title": "Technical Skills",
+    "skills.backend": "Backend Development",
+    "skills.database": "Databases",
+    "skills.infrastructure": "Infrastructure & DevOps",
+    "skills.tool": "Tools & Workflow",
+    "skills.other": "Other Technologies",
     "skills.language": "Programming Languages",
     "skills.framework": "Frameworks & Libraries",
-    "skills.tool": "Tools & Platforms",
-    "skills.database": "Databases",
-    "skills.other": "Others",
     
     // Projects
     "projects.title": "Featured Projects",
@@ -200,6 +212,14 @@ const translations = {
     "experience.achievements": "Contributions & Achievements:",
     "experience.present": "Present",
     
+    // Experience Details - PT Swadarma Duta Data
+    "exp.swadarma.desc": "Developing and maintaining banking backend services using .NET for a collateral management application, following banking security, audit, and operational standards.",
+    "exp.swadarma.ach1": "Designed REST APIs and optimized Oracle queries through query refactoring, indexing, and paging to maintain service performance and stability at high data volumes.",
+    "exp.swadarma.ach2": "Built background/worker services for ETL and data migration from legacy systems to the primary database, including batch processing, retries, and per-record migration status logs.",
+    "exp.swadarma.ach3": "Applied centralized logging with NLog, monitoring, error handling, and Docker containerization to speed up deployment and maintain production system reliability.",
+    "exp.swadarma.ach4": "Collaborated with business, analyst, and QA teams throughout the SDLC, from requirements analysis, unit testing, and code review to deployment and bug fixing.",
+    "exp.swadarma.ach5": "Developed backend solutions with C#, ASP.NET Core, and Entity Framework Core to support secure and auditable collateral management processes.",
+
     // Experience Details - MycloudIndo
     "exp.mycloudindo.desc": "Developing and maintaining three backend projects using Express.js, NestJS, and Golang, focusing on architectural consistency and system performance.",
     "exp.mycloudindo.ach1": "Designed and built new scalable and maintainable systems, and refactored legacy systems to improve efficiency and stability.",
@@ -249,20 +269,41 @@ const translations = {
   },
 };
 
+let languageOverride: Language | undefined;
+
+function subscribeLanguage(notify: () => void) {
+  window.addEventListener("portfolio-language", notify);
+  return () => window.removeEventListener("portfolio-language", notify);
+}
+
+function getLanguage(): Language {
+  if (languageOverride) return languageOverride;
+  try {
+    return localStorage.getItem("language") === "en" ? "en" : "id";
+  } catch {
+    return "id";
+  }
+}
+
+function getServerLanguage(): Language {
+  return "id";
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("id");
+  const language = useSyncExternalStore(subscribeLanguage, getLanguage, getServerLanguage);
 
   useEffect(() => {
-    // Load language from localStorage
-    const savedLang = localStorage.getItem("language") as Language;
-    if (savedLang && (savedLang === "id" || savedLang === "en")) {
-      setLanguageState(savedLang);
-    }
-  }, []);
+    document.documentElement.lang = language;
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem("language", lang);
+    languageOverride = lang;
+    try {
+      localStorage.setItem("language", lang);
+    } catch {
+      // Keep the switch usable when storage is unavailable.
+    }
+    window.dispatchEvent(new Event("portfolio-language"));
   };
 
   const t = (key: string): string => {
